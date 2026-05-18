@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminary — Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Tokens ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0d0d0d;
+      --paper:   #f5f0e8;
+      --accent:  #c8502a;
+      --muted:   #8a8070;
+      --card-bg: #ede8df;
+      --border:  #d4cfc4;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --ink:     #f5f0e8;
+      --paper:   #0d0d0d;
+      --muted:   #a09890;
+      --card-bg: #1a1a1a;
+      --border:  #222222;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden; }
+
+    /* ── Nav ────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 0;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.4rem;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    /* Focus styles */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .nav-cta {
+      background: var(--ink) !important;
+      color: var(--paper) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover { background: var(--accent) !important; }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      padding: 7rem 0 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: var(--ff-body);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Hero image placeholder */
+    .hero-visual {
+      background: var(--ink);
+      aspect-ratio: 4/5;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.03) 30px,
+        rgba(255,255,255,0.03) 31px
+      );
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--ff-display);
+      font-size: 0.85rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 2px;
+      line-height: 1.3;
+    }
+
+    /* ── Section headings ──────────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Services ──────────────────────────────────────────────── */
+    .services { padding: 6rem 0; border-top: 1px solid var(--border); }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+      align-items: end;
+    }
+
+    .services-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .services-header p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 40ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .service-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      margin: -1px 0 0 -1px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .service-card:hover { background: var(--card-bg); }
+
+    .service-number {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .service-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── Work ──────────────────────────────────────────────────── */
+    .work { padding: 6rem 0; border-top: 1px solid var(--border); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .work-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--ink);
+      aspect-ratio: 16/10;
+      cursor: pointer;
+    }
+
+    .work-card:first-child { grid-column: 1 / -1; aspect-ratio: 21/9; }
+
+    .work-card-bg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+      transition: transform 0.5s ease;
+    }
+
+    .work-card:hover .work-card-bg { transform: scale(1.04); }
+
+    .work-card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff;
+    }
+
+    .work-card-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.35rem;
+    }
+
+    .work-card-info h3 { font-family: var(--ff-display); font-size: 1.4rem; }
+
+    /* ── Team / About ──────────────────────────────────────────── */
+    .about { padding: 6rem 0; border-top: 1px solid var(--border); background: var(--ink); color: var(--paper); }
+
+    .about .section-label { color: var(--muted); }
+    .about .section-label::before { background: #333; }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .about h2 em { color: var(--muted); font-style: italic; }
+
+    .about p { color: #a09890; line-height: 1.8; margin-bottom: 1.25rem; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid #222;
+    }
+
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2.5rem;
+      color: var(--paper);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    /* Team portraits placeholder */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .portrait {
+      background: #1a1a1a;
+      aspect-ratio: 3/4;
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .portrait:first-child { grid-column: 1 / -1; aspect-ratio: 2/1; }
+
+    /* ── Testimonials ──────────────────────────────────────────── */
+    .testimonials { padding: 6rem 0; border-top: 1px solid var(--border); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      padding: 2.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-quote {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      line-height: 1.4;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .testimonial-quote::before {
+      content: '“';
+      position: absolute;
+      top: -1rem;
+      left: -1rem;
+      font-size: 4rem;
+      color: var(--accent);
+      opacity: 0.2;
+    }
+
+    .testimonial-author {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .testimonial-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .testimonial-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Contact ───────────────────────────────────────────────── */
+    .contact { padding: 7rem 0; border-top: 1px solid var(--border); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact > .container > .contact-inner > div > p { color: var(--muted); max-width: 38ch; line-height: 1.8; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, textarea, select {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--ink); }
+
+    textarea { min-height: 130px; }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      display: flex;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    footer p { color: var(--muted); font-size: 0.85rem; }
+
+    footer nav ul { gap: 1.5rem; }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero, .services-header, .about-inner, .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero { padding: 4rem 0 3rem; }
+      .hero-visual { aspect-ratio: 4/3; }
+      .services-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card:first-child { grid-column: auto; aspect-ratio: 16/10; }
+
+      .menu-toggle { display: flex; }
+
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: var(--paper);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.4s cubic-bezier(0.77,0.2,0.05,1.0);
+        z-index: 1000;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+      }
+
+      nav.nav-open ul { right: 0; }
+
+      .nav-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
+      .nav-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navigation ─────────────────────────────── -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <div class="container">
+      <a href="#" class="logo">Lumin<span>.</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon" style="display:none;">🌙</span>
+      </button>
+      <button class="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul>
+        <li><a href="#work" onclick="closeMenu()">Work</a></li>
+        <li><a href="#about" onclick="closeMenu()">Studio</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Journal</a></li>
+        <li><a href="#contact" class="btn nav-cta" onclick="closeMenu()">Get in touch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Creative Studio — Est. 2018</span>
+          <h1>Design that <em>moves</em> the world forward</h1>
+          <p>We craft brand identities, digital experiences, and spatial environments for companies that refuse to be ordinary.</p>
+          <div class="btn-group">
+            <a href="#services" class="btn btn-primary">View our work</a>
+            <a href="#contact" class="btn btn-outline">Start a project</a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Abstract geometric design representing creative work">
+          <div class="hero-badge">
+            Selected work<br />2024 – 2025
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ───────────────────────────────── -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="services-header">
+        <h2>What we <em>create</em> together</h2>
+        <p>Our work spans branding, digital, and physical—always in service of a bigger idea that connects people to what matters.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-number">01</div>
+          <h3>Brand Identity</h3>
+          <p>Strategy, naming, visual systems, and voice—built to last decades, not just seasons.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">02</div>
+          <h3>Digital Design</h3>
+          <p>Websites, apps, and interactive experiences that convert curiosity into conviction.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">03</div>
+          <h3>Motion & Film</h3>
+          <p>Campaigns, brand films, and social content that stop the scroll and start conversations.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">04</div>
+          <h3>Print & Editorial</h3>
+          <p>Books, lookbooks, packaging, and print that reward attention in a distracted world.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">05</div>
+          <h3>Environmental</h3>
+          <p>Retail spaces, exhibitions, and signage that make place an extension of brand promise.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-number">06</div>
+          <h3>Strategy</h3>
+          <p>Audience research, competitive analysis, and positioning that makes every design decision easier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Work ───────────────────────────────────── -->
+  <section id="work" class="work">
+    <div class="container">
+      <div class="section-label">Selected projects</div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-card-bg" role="img" aria-label="Meridian Capital branding visualization"></div>
+          <div class="work-card-info">
+            <div class="work-card-tag">Brand Identity · Digital</div>
+            <h3>Meridian Capital — Complete rebrand for a global investment firm</h3>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-bg" style="background: linear-gradient(135deg, #1e1a14, #3a2e1e);" role="img" aria-label="Atelier Café packaging design"></div>
+          <div class="work-card-info">
+            <div class="work-card-tag">Packaging · Print</div>
+            <h3>Atelier Café</h3>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-card-bg" style="background: linear-gradient(135deg, #0d1a1f, #162530);" role="img" aria-label="Sola Architecture website design preview"></div>
+          <div class="work-card-info">
+            <div class="work-card-tag">Website · Motion</div>
+            <h3>Sola Architecture</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ───────────────────────────── -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <div class="section-label">Kind words</div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">Luminary didn’t just give us a logo; they gave us a soul. Our new identity has completely transformed how our customers perceive us.</p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Elena Rossi</span>
+            <span class="testimonial-title">Founder, Atelier Café</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">The most disciplined and creative team we’ve worked with. They managed to make a complex investment platform feel human and intuitive.</p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Marcus Thorne</span>
+            <span class="testimonial-title">CEO, Meridian Capital</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">Their approach to environmental design changed our retail experience. It’s not just a shop anymore; it’s a destination.</p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Sarah Jenkins</span>
+            <span class="testimonial-title">Director, Sola Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ──────────────────────────────────── -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-label">About the studio</div>
+      <div class="about-inner">
+        <div>
+          <h2>A small team with an <em>outsized</em> point of view</h2>
+          <p>Luminary was founded in 2018 by two designers who were tired of work that played it safe. We believe design should have a spine—opinions, edges, character.</p>
+          <p>Today we're a team of twelve working with a focused roster of clients across three continents. Small by design. Precise by necessity.</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-num">12</div>
+              <div class="stat-label">Studio members</div>
+            </div>
+            <div>
+              <div class="stat-num">94</div>
+              <div class="stat-label">Projects completed</div>
+            </div>
+            <div>
+              <div class="stat-num">3</div>
+              <div class="stat-label">Continents active</div>
+            </div>
+          </div>
+        </div>
+        <div class="team-grid">
+          <div class="portrait" role="img" aria-label="Portrait of studio founders">Founder portrait</div>
+          <div class="portrait" style="aspect-ratio:3/4;" role="img" aria-label="Portrait of Creative Director">Creative Director</div>
+          <div class="portrait" style="aspect-ratio:3/4;" role="img" aria-label="Portrait of Lead Designer">Lead Designer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────── -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div>
+          <div class="section-label">Get in touch</div>
+          <h2>Let's build something worth talking about</h2>
+          <p>We take on a limited number of new projects each quarter. Tell us what you're working on.</p>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="Ada Lovelace" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="ada@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option value="">Select a service…</option>
+              <option>Brand Identity</option>
+              <option>Digital Design</option>
+              <option>Motion & Film</option>
+              <option>Print & Editorial</option>
+              <option>Environmental</option>
+              <option>Strategy</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your project</label>
+            <textarea id="message" name="message" placeholder="Goals, timeline, budget range…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Luminary Studio. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Dark/Light mode toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const sunIcon = themeToggle.querySelector('.sun-icon');
+    const moonIcon = themeToggle.querySelector('.moon-icon');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'block';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      let theme = 'light';
+      if (document.documentElement.getAttribute('data-theme') !== 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        theme = 'dark';
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      }
+      localStorage.setItem('theme', theme);
+    });
+
+    // Mobile menu toggle
+    const nav = document.getElementById('main-nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+
+    function toggleMenu() {
+      const isOpen = nav.classList.toggle('nav-open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+      nav.classList.remove('nav-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Smooth nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          navLinks.forEach(l => {
+            l.style.color = l.getAttribute('href') === `#${id}` ? 'var(--ink)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Simple form handler
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+
+      const formData = new FormData(form);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        service: formData.get('service'),
+        message: formData.get('message')
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          btn.textContent = 'Sent! We\'ll be in touch.';
+          btn.style.background = '#2a7c52';
+          form.reset();
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        btn.textContent = 'Error! Please try again.';
+        btn.style.background = '#c8502a';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = originalText;
+          btn.style.background = '';
+        }, 3000);
+      }
+    }
+
+    // Subtle entrance animation
+    document.querySelectorAll('.service-card, .work-card, .testimonial-card').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = `opacity 0.5s ease ${i * 60}ms, transform 0.5s ease ${i * 60}ms`;
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.service-card, .work-card, .testimonial-card').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
